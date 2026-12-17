@@ -31,7 +31,7 @@
     },
     "source_version": {
       "$ref": "#/definitions/semver",
-      "description": "Exact match against the box's current jambonz version. Stepwise rule (DESIGN.md §6) — must be the immediately-prior release."
+      "description": "Exact match against the box's current jambonz version. Need not be the immediately-prior release: a manifest may upgrade from any supported earlier release directly to target_version (update-server DESIGN.md §6)."
     },
     "target_version": {
       "$ref": "#/definitions/semver",
