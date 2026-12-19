@@ -53,8 +53,8 @@
     },
     "arch": {
       "type": "string",
-      "enum": ["amd64"],
-      "description": "CPU architecture. Only 'amd64' in v1; arm64 in a future release."
+      "enum": ["amd64", "arm64"],
+      "description": "CPU architecture, as dpkg --print-architecture reports it."
     },
     "expected_downtime_seconds": {
       "type": "integer",

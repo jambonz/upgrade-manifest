@@ -60,10 +60,10 @@ expectValid('full manifest (all 13 step kinds) validates', full);
   expectInvalid('schema_version "2" fails (only "1" allowed)', m, 'const');
 }
 
-/* arch must be amd64 in v1 */
+/* arch is amd64 or arm64 (dpkg spelling) */
 {
-  const m = {...minimal, arch: 'arm64'};
-  expectInvalid('arch arm64 fails in v1', m, 'enum');
+  expectValid('arch arm64 passes', {...minimal, arch: 'arm64'});
+  expectInvalid('arch aarch64 fails (uname spelling)', {...minimal, arch: 'aarch64'}, 'enum');
 }
 
 /* invalid semver */
