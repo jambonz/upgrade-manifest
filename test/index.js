@@ -66,6 +66,12 @@ expectValid('full manifest (all 13 step kinds) validates', full);
   expectInvalid('arch aarch64 fails (uname spelling)', {...minimal, arch: 'aarch64'}, 'enum');
 }
 
+/* distro is debian-12 or debian-13 */
+{
+  expectValid('distro debian-13 passes', {...minimal, distro: 'debian-13'});
+  expectInvalid('distro debian-11 fails', {...minimal, distro: 'debian-11'}, 'enum');
+}
+
 /* invalid semver */
 {
   const m = {...minimal, target_version: '10.2.1-rc1'};

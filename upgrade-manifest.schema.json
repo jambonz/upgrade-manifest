@@ -48,8 +48,8 @@
     },
     "distro": {
       "type": "string",
-      "enum": ["debian-12"],
-      "description": "OS distribution. Only 'debian-12' in v1."
+      "enum": ["debian-12", "debian-13"],
+      "description": "OS distribution, as ID-VERSION_ID from /etc/os-release."
     },
     "arch": {
       "type": "string",
